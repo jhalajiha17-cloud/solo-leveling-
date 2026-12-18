@@ -3,189 +3,117 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>[ SYSTEM ] v2.1</title>
+  <title>[ SYSTEM ] v2.2</title>
   <style>
-    :root {
-      --bg: #030711;
-      --panel: rgba(7, 19, 38, 0.94);
-      --line: #22d3ee;
-      --line-soft: rgba(34, 211, 238, 0.28);
-      --text: #e8f7ff;
-      --muted: #7aa2c4;
-      --ok: #34d399;
-      --warn: #f87171;
-    }
-    * { box-sizing: border-box; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, monospace; }
     body {
       margin: 0;
       min-height: 100vh;
-      background: radial-gradient(circle at 50% 0%, #0d254a 0%, var(--bg) 72%);
-      color: var(--text);
+      background: #040914;
+      color: #e8f7ff;
       display: flex;
       justify-content: center;
-      align-items: center;
+      align-items: flex-start;
       padding: 16px;
     }
     .frame {
       width: 100%;
-      max-width: 490px;
-      background: var(--panel);
-      border: 1.5px solid var(--line);
-      box-shadow: 0 0 32px rgba(34, 211, 238, 0.22), inset 0 0 20px rgba(34, 211, 238, 0.07);
-      padding: 18px;
-      position: relative;
+      max-width: 480px;
+      background: #09162b;
+      border: 1.5px solid #22d3ee;
+      padding: 16px;
     }
-    .frame::before, .frame::after {
-      content: "";
-      position: absolute;
-      width: 16px;
-      height: 16px;
-      border-color: var(--line);
-      border-style: solid;
-    }
-    .frame::before { top: -4px; left: -4px; border-width: 2px 0 0 2px; }
-    .frame::after { bottom: -4px; right: -4px; border-width: 0 2px 2px 0; }
-    .head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid var(--line-soft);
-      padding-bottom: 10px;
-      margin-bottom: 14px;
-    }
-    .sys-title { font-size: 15px; letter-spacing: 3px; color: var(--line); font-weight: 800; }
-    .rank-pill {
-      border: 1px solid var(--ok);
-      color: var(--ok);
-      padding: 3px 10px;
-      font-size: 12px;
-      letter-spacing: 1px;
-    }
-    .top-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
-    .card {
-      background: rgba(3, 10, 22, 0.78);
-      border: 1px solid var(--line-soft);
-      padding: 9px;
-      text-align: center;
-    }
-    .card small { display: block; font-size: 10px; color: var(--muted); letter-spacing: 1.4px; }
-    .card strong { font-size: 19px; }
-    .exp-top { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); margin-bottom: 5px; }
-    .exp-track { height: 9px; border: 1px solid var(--line-soft); background: rgba(34, 211, 238, 0.12); margin-bottom: 14px; }
-    .exp-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #22d3ee, #34d399); transition: width 0.25s; }
-    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 14px; }
-    .stat-box { border: 1px solid var(--line-soft); padding: 7px 4px; text-align: center; background: rgba(5, 15, 32, 0.7); }
-    .stat-box span { display: block; font-size: 10px; color: var(--muted); }
-    .stat-box b { font-size: 14px; color: var(--line); }
-    .sec-lbl { font-size: 11px; letter-spacing: 2px; color: var(--line); margin-bottom: 8px; }
-    .quest {
-      border: 1px solid var(--line-soft);
-      background: rgba(4, 13, 28, 0.8);
-      padding: 10px 12px;
-      margin-bottom: 9px;
-      font-size: 12px;
-    }
-    .quest.done { border-color: var(--ok); }
-    .q-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 7px; gap: 8px; }
-    .q-status { color: var(--muted); font-size: 11px; }
-    .quest.done .q-status { color: var(--ok); }
-    .q-bar { height: 5px; background: rgba(34, 211, 238, 0.14); margin-bottom: 8px; }
-    .q-fill { height: 100%; width: 0%; background: var(--line); transition: width 0.2s; }
-    .quest.done .q-fill { background: var(--ok); }
-    .q-btns { display: flex; gap: 6px; }
-    .q-btns button { flex: 1; padding: 6px 4px; font-size: 11px; }
-    .btns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-top: 12px; }
-    button {
-      background: rgba(34, 211, 238, 0.12);
-      border: 1px solid var(--line);
-      color: var(--text);
-      padding: 9px 6px;
-      font-size: 11px;
-      letter-spacing: 1px;
-      cursor: pointer;
-    }
-    button:hover { background: rgba(34, 211, 238, 0.24); }
-    .alert {
-      margin-top: 12px;
-      padding: 9px 10px;
-      border: 1px solid var(--line-soft);
-      background: rgba(3, 10, 22, 0.85);
-      font-size: 11px;
-      color: var(--ok);
-      text-align: center;
-      letter-spacing: 0.8px;
-    }
-    .alert.penalty { border-color: var(--warn); color: var(--warn); }
+    .head { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #1e4966; padding-bottom: 10px; margin-bottom: 12px; }
+    .title { font-size: 15px; font-weight: 800; letter-spacing: 2px; color: #22d3ee; }
+    .rank { border: 1px solid #34d399; color: #34d399; padding: 3px 8px; font-size: 12px; }
+    .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; }
+    .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 12px; }
+    .box { background: #050d1c; border: 1px solid #1a3a54; padding: 8px; text-align: center; }
+    .box small { display: block; font-size: 10px; color: #7aa2c4; }
+    .box strong { font-size: 17px; color: #ffffff; }
+    .bar { height: 8px; background: #0d223b; border: 1px solid #22d3ee; margin-bottom: 12px; }
+    .fill { height: 100%; width: 0%; background: #34d399; }
+    .quest { background: #050d1c; border: 1px solid #1a3a54; padding: 10px; margin-bottom: 8px; }
+    .quest.done { border-color: #34d399; }
+    .q-head { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 6px; }
+    .q-bar { height: 5px; background: #0d223b; margin-bottom: 8px; }
+    .q-fill { height: 100%; width: 0%; background: #22d3ee; }
+    .q-btns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 10px; }
+    button { background: #102b4a; color: #e8f7ff; border: 1px solid #22d3ee; padding: 8px 4px; font-size: 11px; font-weight: 700; cursor: pointer; }
+    .alert { margin-top: 10px; padding: 9px; border: 1px solid #22d3ee; background: #050d1c; color: #34d399; font-size: 11px; text-align: center; }
   </style>
 </head>
 <body>
   <div class="frame">
     <div class="head">
-      <div class="sys-title">[ SYSTEM ]</div>
-      <div class="rank-pill" id="rank">E-RANK</div>
+      <div class="title">[ SYSTEM ] v2.2</div>
+      <div class="rank" id="rank">E-RANK</div>
     </div>
 
-    <div class="top-grid">
-      <div class="card"><small>LEVEL</small><strong id="lvl">1</strong></div>
-      <div class="card"><small>TOTAL EXP</small><strong id="xp">0</strong></div>
-      <div class="card"><small>STREAK</small><strong id="streak">0</strong></div>
+    <div class="grid3">
+      <div class="box"><small>LEVEL</small><strong id="lvl">1</strong></div>
+      <div class="box"><small>EXP</small><strong id="xp">0</strong></div>
+      <div class="box"><small>STREAK</small><strong id="streak">0</strong></div>
     </div>
 
-    <div class="exp-top"><span>NEXT LEVEL EXP</span><span id="expText">0 / 100</span></div>
-    <div class="exp-track"><div class="exp-fill" id="expFill"></div></div>
+    <div class="bar"><div class="fill" id="expFill"></div></div>
 
-    <div class="stats-grid">
-      <div class="stat-box"><span>STR</span><b id="str">10</b></div>
-      <div class="stat-box"><span>AGI</span><b id="agi">10</b></div>
-      <div class="stat-box"><span>VIT</span><b id="vit">10</b></div>
-      <div class="stat-box"><span>END</span><b id="end">10</b></div>
+    <div class="grid4">
+      <div class="box"><small>STR</small><strong id="str">10</strong></div>
+      <div class="box"><small>AGI</small><strong id="agi">10</strong></div>
+      <div class="box"><small>VIT</small><strong id="vit">10</strong></div>
+      <div class="box"><small>END</small><strong id="end">10</strong></div>
     </div>
 
-    <div class="sec-lbl">QUEST INFO // 1+1 COUNTER</div>
     <div id="quests"></div>
 
-    <div class="btns">
-      <button id="bonusBtn">BONUS +60</button>
-      <button id="penaltyBtn">PENALTY CHECK</button>
-      <button id="resetBtn">NEW DAY</button>
+    <div class="actions">
+      <button id="bonusBtn" type="button">BONUS +60</button>
+      <button id="penaltyBtn" type="button">CHECK</button>
+      <button id="resetBtn" type="button">NEW DAY</button>
     </div>
 
-    <div class="alert" id="alertBox">SYSTEM: ALL PROTOCOLS ONLINE</div>
+    <div class="alert" id="alertBox">SYSTEM READY</div>
   </div>
 
   <script>
     (function () {
-      const KEY = "solo_system_v2_1";
-      const QUESTS = [
+      var KEY = "solo_system_v2_2";
+      var mem = null;
+      var QUESTS = [
         { id: "push", label: "PUSHUPS", target: 100, unit: "reps", bulk: 10, xp: 40, stat: "str" },
         { id: "sq", label: "SQUATS", target: 100, unit: "reps", bulk: 10, xp: 40, stat: "vit" },
         { id: "run", label: "RUN", target: 5, unit: "km", bulk: 1, xp: 50, stat: "agi" },
         { id: "core", label: "PLANK", target: 120, unit: "sec", bulk: 15, xp: 30, stat: "end" }
       ];
 
-      function todayStr() {
-        const d = new Date();
-        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+      function defaultState() {
+        return { xp: 0, streak: 0, progress: {}, done: {}, bonus: false, stats: { str: 10, agi: 10, vit: 10, end: 10 } };
       }
 
-      function load() {
+      function loadState() {
+        var raw = null;
+        try { raw = localStorage.getItem(KEY); } catch (e) { raw = null; }
+        if (!raw) return mem || defaultState();
         try {
-          const raw = JSON.parse(localStorage.getItem(KEY) || "null");
-          if (raw && typeof raw.xp === "number") {
-            raw.progress = raw.progress || {};
-            raw.done = raw.done || {};
-            raw.stats = raw.stats || { str: 10, agi: 10, vit: 10, end: 10 };
-            return raw;
-          }
-        } catch {}
-        return { xp: 0, streak: 0, lastDay: todayStr(), progress: {}, done: {}, bonus: false, stats: { str: 10, agi: 10, vit: 10, end: 10 } };
+          var obj = JSON.parse(raw);
+          if (!obj || typeof obj.xp !== "number") return defaultState();
+          if (!obj.progress) obj.progress = {};
+          if (!obj.done) obj.done = {};
+          if (!obj.stats) obj.stats = { str: 10, agi: 10, vit: 10, end: 10 };
+          return obj;
+        } catch (e) {
+          return mem || defaultState();
+        }
       }
 
-      function save() {
-        try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {}
+      function saveState() {
+        mem = state;
+        try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
       }
 
-      function getRank(lvl) {
+      function rankName(lvl) {
         if (lvl >= 25) return "S-RANK";
         if (lvl >= 18) return "A-RANK";
         if (lvl >= 12) return "B-RANK";
@@ -194,125 +122,135 @@
         return "E-RANK";
       }
 
-      let state = load();
-      const alertBox = document.getElementById("alertBox");
+      var state = loadState();
 
-      function setAlert(msg, isPenalty) {
-        alertBox.textContent = msg;
-        alertBox.className = isPenalty ? "alert penalty" : "alert";
+      function msg(text) {
+        var el = document.getElementById("alertBox");
+        if (el) el.textContent = text;
       }
 
-      function addProgress(q, delta) {
-        const prev = state.progress[q.id] || 0;
-        const next = Math.max(0, prev + delta);
+      function addCount(q, delta) {
+        var cur = state.progress[q.id] || 0;
+        var next = cur + delta;
+        if (next < 0) next = 0;
         state.progress[q.id] = next;
 
         if (!state.done[q.id] && next >= q.target) {
-          const prevLvl = Math.floor(state.xp / 100) + 1;
           state.done[q.id] = true;
           state.xp += q.xp;
-          state.stats[q.stat] += 1;
-          const nextLvl = Math.floor(state.xp / 100) + 1;
-          save();
+          state.stats[q.stat] = (state.stats[q.stat] || 10) + 1;
+          saveState();
           render();
-          setAlert(
-            nextLvl > prevLvl
-              ? `LEVEL UP -> LV.${nextLvl} // ${q.label} CLEARED`
-              : `QUEST CLEARED: ${q.label} (+${q.xp} EXP, +1 ${q.stat.toUpperCase()})`,
-            false
-          );
+          msg("CLEARED: " + q.label + " +" + q.xp + " EXP");
           return;
         }
-
-        save();
+        saveState();
         render();
-        setAlert(`${q.label}: ${next}/${q.target} ${q.unit}`, false);
+        msg(q.label + ": " + next + "/" + q.target + " " + q.unit);
       }
 
       function render() {
-        const lvl = Math.floor(state.xp / 100) + 1;
-        const cur = state.xp % 100;
-        document.getElementById("lvl").textContent = lvl;
-        document.getElementById("xp").textContent = state.xp;
-        document.getElementById("streak").textContent = state.streak;
-        document.getElementById("rank").textContent = getRank(lvl);
-        document.getElementById("expText").textContent = `${cur} / 100`;
-        document.getElementById("expFill").style.width = `${cur}%`;
+        var lvl = Math.floor(state.xp / 100) + 1;
+        var rem = state.xp % 100;
+        document.getElementById("lvl").textContent = String(lvl);
+        document.getElementById("xp").textContent = String(state.xp);
+        document.getElementById("streak").textContent = String(state.streak);
+        document.getElementById("rank").textContent = rankName(lvl);
+        document.getElementById("expFill").style.width = rem + "%";
+        document.getElementById("str").textContent = String(state.stats.str || 10);
+        document.getElementById("agi").textContent = String(state.stats.agi || 10);
+        document.getElementById("vit").textContent = String(state.stats.vit || 10);
+        document.getElementById("end").textContent = String(state.stats.end || 10);
 
-        document.getElementById("str").textContent = state.stats.str;
-        document.getElementById("agi").textContent = state.stats.agi;
-        document.getElementById("vit").textContent = state.stats.vit;
-        document.getElementById("end").textContent = state.stats.end;
+        var wrap = document.getElementById("quests");
+        wrap.innerHTML = "";
 
-        const box = document.getElementById("quests");
-        box.innerHTML = "";
-        QUESTS.forEach(q => {
-          const val = state.progress[q.id] || 0;
-          const ok = !!state.done[q.id] || val >= q.target;
-          const pct = Math.min(100, Math.round((val / q.target) * 100));
+        for (var i = 0; i < QUESTS.length; i++) {
+          (function (q) {
+            var val = state.progress[q.id] || 0;
+            var done = !!state.done[q.id] || val >= q.target;
+            var pct = Math.min(100, Math.round((val / q.target) * 100));
 
-          const row = document.createElement("div");
-          row.className = "quest" + (ok ? " done" : "");
+            var card = document.createElement("div");
+            card.className = "quest" + (done ? " done" : "");
 
-          const top = document.createElement("div");
-          top.className = "q-top";
-          top.innerHTML = `<strong>${q.label} ${val}/${q.target} ${q.unit}</strong><span class="q-status">${ok ? "[CLEARED]" : "+" + q.xp + " EXP"}</span>`;
+            var top = document.createElement("div");
+            top.className = "q-head";
+            top.innerHTML = "<span>" + q.label + " " + val + "/" + q.target + "</span><span>" + (done ? "[DONE]" : "+" + q.xp) + "</span>";
 
-          const bar = document.createElement("div");
-          bar.className = "q-bar";
-          bar.innerHTML = `<div class="q-fill" style="width:${pct}%"></div>`;
+            var bar = document.createElement("div");
+            bar.className = "q-bar";
+            bar.innerHTML = "<div class='q-fill' style='width:" + pct + "%'></div>";
 
-          const btns = document.createElement("div");
-          btns.className = "q-btns";
+            var row = document.createElement("div");
+            row.className = "q-btns";
 
-          const minusBtn = document.createElement("button");
-          minusBtn.textContent = "-1";
-          minusBtn.addEventListener("click", () => addProgress(q, -1));
+            var bMinus = document.createElement("button");
+            bMinus.type = "button";
+            bMinus.textContent = "-1";
+            bMinus.addEventListener("click", function () { addCount(q, -1); });
 
-          const plusOneBtn = document.createElement("button");
-          plusOneBtn.textContent = "+1";
-          plusOneBtn.addEventListener("click", () => addProgress(q, 1));
+            var bPlus = document.createElement("button");
+            bPlus.type = "button";
+            bPlus.textContent = "+1";
+            bPlus.addEventListener("click", function () { addCount(q, 1); });
 
-          const plusBulkBtn = document.createElement("button");
-          plusBulkBtn.textContent = `+${q.bulk}`;
-          plusBulkBtn.addEventListener("click", () => addProgress(q, q.bulk));
+            var bBulk = document.createElement("button");
+            bBulk.type = "button";
+            bBulk.textContent = "+" + q.bulk;
+            bBulk.addEventListener("click", function () { addCount(q, q.bulk); });
 
-          btns.append(minusBtn, plusOneBtn, plusBulkBtn);
-          row.append(top, bar, btns);
-          box.appendChild(row);
-        });
+            row.appendChild(bMinus);
+            row.appendChild(bPlus);
+            row.appendChild(bBulk);
+
+            card.appendChild(top);
+            card.appendChild(bar);
+            card.appendChild(row);
+            wrap.appendChild(card);
+          })(QUESTS[i]);
+        }
       }
 
-      document.getElementById("bonusBtn").addEventListener("click", () => {
-        if (!QUESTS.every(q => state.done[q.id] || (state.progress[q.id] || 0) >= q.target)) {
-          return setAlert("SYSTEM: FINISH ALL 4 QUESTS FIRST", true);
+      document.getElementById("bonusBtn").addEventListener("click", function () {
+        for (var i = 0; i < QUESTS.length; i++) {
+          var q = QUESTS[i];
+          if (!state.done[q.id] && (state.progress[q.id] || 0) < q.target) {
+            return msg("FINISH ALL 4 QUESTS FIRST");
+          }
         }
-        if (state.bonus) return setAlert("SYSTEM: DAILY BONUS ALREADY CLAIMED", false);
+        if (state.bonus) return msg("BONUS ALREADY CLAIMED");
         state.bonus = true;
         state.xp += 60;
         state.streak += 1;
-        save();
+        saveState();
         render();
-        setAlert("SYSTEM: BONUS +60 EXP & STREAK +1", false);
+        msg("BONUS +60 EXP & STREAK +1");
       });
 
-      document.getElementById("penaltyBtn").addEventListener("click", () => {
-        const left = QUESTS.filter(q => !state.done[q.id] && (state.progress[q.id] || 0) < q.target).length;
-        if (left === 0) return setAlert("SYSTEM: NO PENALTY — QUEST COMPLETE", false);
-        setAlert(`PENALTY ZONE: ${left} QUEST(S) REMAINING`, true);
+      document.getElementById("penaltyBtn").addEventListener("click", function () {
+        var left = 0;
+        for (var i = 0; i < QUESTS.length; i++) {
+          var q = QUESTS[i];
+          if (!state.done[q.id] && (state.progress[q.id] || 0) < q.target) left++;
+        }
+        msg(left === 0 ? "NO PENALTY" : left + " QUEST(S) LEFT");
       });
 
-      document.getElementById("resetBtn").addEventListener("click", () => {
+      document.getElementById("resetBtn").addEventListener("click", function () {
         state.progress = {};
         state.done = {};
         state.bonus = false;
-        state.lastDay = todayStr();
-        save();
+        saveState();
         render();
-        setAlert("SYSTEM: NEW DAILY QUEST LOADED", false);
+        msg("NEW DAY RESET");
       });
 
-      render();
+      try {
+        render();
+      } catch (err) {
+        msg("ERROR: " + (err && err.message ? err.message : "RENDER FAILED"));
+      }
     })();
   </script>
 </body>
