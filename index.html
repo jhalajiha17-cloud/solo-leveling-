@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>[ SYSTEM ] v2</title>
+  <title>[ SYSTEM ] v2.1</title>
   <style>
     :root {
       --bg: #030711;
@@ -28,7 +28,7 @@
     }
     .frame {
       width: 100%;
-      max-width: 480px;
+      max-width: 490px;
       background: var(--panel);
       border: 1.5px solid var(--line);
       box-shadow: 0 0 32px rgba(34, 211, 238, 0.22), inset 0 0 20px rgba(34, 211, 238, 0.07);
@@ -49,4 +49,271 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      border-bottom:
+      border-bottom: 1px solid var(--line-soft);
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+    .sys-title { font-size: 15px; letter-spacing: 3px; color: var(--line); font-weight: 800; }
+    .rank-pill {
+      border: 1px solid var(--ok);
+      color: var(--ok);
+      padding: 3px 10px;
+      font-size: 12px;
+      letter-spacing: 1px;
+    }
+    .top-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+    .card {
+      background: rgba(3, 10, 22, 0.78);
+      border: 1px solid var(--line-soft);
+      padding: 9px;
+      text-align: center;
+    }
+    .card small { display: block; font-size: 10px; color: var(--muted); letter-spacing: 1.4px; }
+    .card strong { font-size: 19px; }
+    .exp-top { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); margin-bottom: 5px; }
+    .exp-track { height: 9px; border: 1px solid var(--line-soft); background: rgba(34, 211, 238, 0.12); margin-bottom: 14px; }
+    .exp-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #22d3ee, #34d399); transition: width 0.25s; }
+    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 14px; }
+    .stat-box { border: 1px solid var(--line-soft); padding: 7px 4px; text-align: center; background: rgba(5, 15, 32, 0.7); }
+    .stat-box span { display: block; font-size: 10px; color: var(--muted); }
+    .stat-box b { font-size: 14px; color: var(--line); }
+    .sec-lbl { font-size: 11px; letter-spacing: 2px; color: var(--line); margin-bottom: 8px; }
+    .quest {
+      border: 1px solid var(--line-soft);
+      background: rgba(4, 13, 28, 0.8);
+      padding: 10px 12px;
+      margin-bottom: 9px;
+      font-size: 12px;
+    }
+    .quest.done { border-color: var(--ok); }
+    .q-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 7px; gap: 8px; }
+    .q-status { color: var(--muted); font-size: 11px; }
+    .quest.done .q-status { color: var(--ok); }
+    .q-bar { height: 5px; background: rgba(34, 211, 238, 0.14); margin-bottom: 8px; }
+    .q-fill { height: 100%; width: 0%; background: var(--line); transition: width 0.2s; }
+    .quest.done .q-fill { background: var(--ok); }
+    .q-btns { display: flex; gap: 6px; }
+    .q-btns button { flex: 1; padding: 6px 4px; font-size: 11px; }
+    .btns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-top: 12px; }
+    button {
+      background: rgba(34, 211, 238, 0.12);
+      border: 1px solid var(--line);
+      color: var(--text);
+      padding: 9px 6px;
+      font-size: 11px;
+      letter-spacing: 1px;
+      cursor: pointer;
+    }
+    button:hover { background: rgba(34, 211, 238, 0.24); }
+    .alert {
+      margin-top: 12px;
+      padding: 9px 10px;
+      border: 1px solid var(--line-soft);
+      background: rgba(3, 10, 22, 0.85);
+      font-size: 11px;
+      color: var(--ok);
+      text-align: center;
+      letter-spacing: 0.8px;
+    }
+    .alert.penalty { border-color: var(--warn); color: var(--warn); }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <div class="head">
+      <div class="sys-title">[ SYSTEM ]</div>
+      <div class="rank-pill" id="rank">E-RANK</div>
+    </div>
+
+    <div class="top-grid">
+      <div class="card"><small>LEVEL</small><strong id="lvl">1</strong></div>
+      <div class="card"><small>TOTAL EXP</small><strong id="xp">0</strong></div>
+      <div class="card"><small>STREAK</small><strong id="streak">0</strong></div>
+    </div>
+
+    <div class="exp-top"><span>NEXT LEVEL EXP</span><span id="expText">0 / 100</span></div>
+    <div class="exp-track"><div class="exp-fill" id="expFill"></div></div>
+
+    <div class="stats-grid">
+      <div class="stat-box"><span>STR</span><b id="str">10</b></div>
+      <div class="stat-box"><span>AGI</span><b id="agi">10</b></div>
+      <div class="stat-box"><span>VIT</span><b id="vit">10</b></div>
+      <div class="stat-box"><span>END</span><b id="end">10</b></div>
+    </div>
+
+    <div class="sec-lbl">QUEST INFO // 1+1 COUNTER</div>
+    <div id="quests"></div>
+
+    <div class="btns">
+      <button id="bonusBtn">BONUS +60</button>
+      <button id="penaltyBtn">PENALTY CHECK</button>
+      <button id="resetBtn">NEW DAY</button>
+    </div>
+
+    <div class="alert" id="alertBox">SYSTEM: ALL PROTOCOLS ONLINE</div>
+  </div>
+
+  <script>
+    (function () {
+      const KEY = "solo_system_v2_1";
+      const QUESTS = [
+        { id: "push", label: "PUSHUPS", target: 100, unit: "reps", bulk: 10, xp: 40, stat: "str" },
+        { id: "sq", label: "SQUATS", target: 100, unit: "reps", bulk: 10, xp: 40, stat: "vit" },
+        { id: "run", label: "RUN", target: 5, unit: "km", bulk: 1, xp: 50, stat: "agi" },
+        { id: "core", label: "PLANK", target: 120, unit: "sec", bulk: 15, xp: 30, stat: "end" }
+      ];
+
+      function todayStr() {
+        const d = new Date();
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+      }
+
+      function load() {
+        try {
+          const raw = JSON.parse(localStorage.getItem(KEY) || "null");
+          if (raw && typeof raw.xp === "number") {
+            raw.progress = raw.progress || {};
+            raw.done = raw.done || {};
+            raw.stats = raw.stats || { str: 10, agi: 10, vit: 10, end: 10 };
+            return raw;
+          }
+        } catch {}
+        return { xp: 0, streak: 0, lastDay: todayStr(), progress: {}, done: {}, bonus: false, stats: { str: 10, agi: 10, vit: 10, end: 10 } };
+      }
+
+      function save() {
+        try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {}
+      }
+
+      function getRank(lvl) {
+        if (lvl >= 25) return "S-RANK";
+        if (lvl >= 18) return "A-RANK";
+        if (lvl >= 12) return "B-RANK";
+        if (lvl >= 7) return "C-RANK";
+        if (lvl >= 3) return "D-RANK";
+        return "E-RANK";
+      }
+
+      let state = load();
+      const alertBox = document.getElementById("alertBox");
+
+      function setAlert(msg, isPenalty) {
+        alertBox.textContent = msg;
+        alertBox.className = isPenalty ? "alert penalty" : "alert";
+      }
+
+      function addProgress(q, delta) {
+        const prev = state.progress[q.id] || 0;
+        const next = Math.max(0, prev + delta);
+        state.progress[q.id] = next;
+
+        if (!state.done[q.id] && next >= q.target) {
+          const prevLvl = Math.floor(state.xp / 100) + 1;
+          state.done[q.id] = true;
+          state.xp += q.xp;
+          state.stats[q.stat] += 1;
+          const nextLvl = Math.floor(state.xp / 100) + 1;
+          save();
+          render();
+          setAlert(
+            nextLvl > prevLvl
+              ? `LEVEL UP -> LV.${nextLvl} // ${q.label} CLEARED`
+              : `QUEST CLEARED: ${q.label} (+${q.xp} EXP, +1 ${q.stat.toUpperCase()})`,
+            false
+          );
+          return;
+        }
+
+        save();
+        render();
+        setAlert(`${q.label}: ${next}/${q.target} ${q.unit}`, false);
+      }
+
+      function render() {
+        const lvl = Math.floor(state.xp / 100) + 1;
+        const cur = state.xp % 100;
+        document.getElementById("lvl").textContent = lvl;
+        document.getElementById("xp").textContent = state.xp;
+        document.getElementById("streak").textContent = state.streak;
+        document.getElementById("rank").textContent = getRank(lvl);
+        document.getElementById("expText").textContent = `${cur} / 100`;
+        document.getElementById("expFill").style.width = `${cur}%`;
+
+        document.getElementById("str").textContent = state.stats.str;
+        document.getElementById("agi").textContent = state.stats.agi;
+        document.getElementById("vit").textContent = state.stats.vit;
+        document.getElementById("end").textContent = state.stats.end;
+
+        const box = document.getElementById("quests");
+        box.innerHTML = "";
+        QUESTS.forEach(q => {
+          const val = state.progress[q.id] || 0;
+          const ok = !!state.done[q.id] || val >= q.target;
+          const pct = Math.min(100, Math.round((val / q.target) * 100));
+
+          const row = document.createElement("div");
+          row.className = "quest" + (ok ? " done" : "");
+
+          const top = document.createElement("div");
+          top.className = "q-top";
+          top.innerHTML = `<strong>${q.label} ${val}/${q.target} ${q.unit}</strong><span class="q-status">${ok ? "[CLEARED]" : "+" + q.xp + " EXP"}</span>`;
+
+          const bar = document.createElement("div");
+          bar.className = "q-bar";
+          bar.innerHTML = `<div class="q-fill" style="width:${pct}%"></div>`;
+
+          const btns = document.createElement("div");
+          btns.className = "q-btns";
+
+          const minusBtn = document.createElement("button");
+          minusBtn.textContent = "-1";
+          minusBtn.addEventListener("click", () => addProgress(q, -1));
+
+          const plusOneBtn = document.createElement("button");
+          plusOneBtn.textContent = "+1";
+          plusOneBtn.addEventListener("click", () => addProgress(q, 1));
+
+          const plusBulkBtn = document.createElement("button");
+          plusBulkBtn.textContent = `+${q.bulk}`;
+          plusBulkBtn.addEventListener("click", () => addProgress(q, q.bulk));
+
+          btns.append(minusBtn, plusOneBtn, plusBulkBtn);
+          row.append(top, bar, btns);
+          box.appendChild(row);
+        });
+      }
+
+      document.getElementById("bonusBtn").addEventListener("click", () => {
+        if (!QUESTS.every(q => state.done[q.id] || (state.progress[q.id] || 0) >= q.target)) {
+          return setAlert("SYSTEM: FINISH ALL 4 QUESTS FIRST", true);
+        }
+        if (state.bonus) return setAlert("SYSTEM: DAILY BONUS ALREADY CLAIMED", false);
+        state.bonus = true;
+        state.xp += 60;
+        state.streak += 1;
+        save();
+        render();
+        setAlert("SYSTEM: BONUS +60 EXP & STREAK +1", false);
+      });
+
+      document.getElementById("penaltyBtn").addEventListener("click", () => {
+        const left = QUESTS.filter(q => !state.done[q.id] && (state.progress[q.id] || 0) < q.target).length;
+        if (left === 0) return setAlert("SYSTEM: NO PENALTY — QUEST COMPLETE", false);
+        setAlert(`PENALTY ZONE: ${left} QUEST(S) REMAINING`, true);
+      });
+
+      document.getElementById("resetBtn").addEventListener("click", () => {
+        state.progress = {};
+        state.done = {};
+        state.bonus = false;
+        state.lastDay = todayStr();
+        save();
+        render();
+        setAlert("SYSTEM: NEW DAILY QUEST LOADED", false);
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>
